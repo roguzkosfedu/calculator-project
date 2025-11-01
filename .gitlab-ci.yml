@@ -1,0 +1,22 @@
+stages:
+  - test
+  - lint
+
+test:
+  stage: test
+  image: python:3.11
+  script:
+    - echo "Запуск тестов..."
+    - python -m unittest test_calculator.py -v
+  tags:
+    - docker
+
+lint:
+  stage: lint
+  image: python:3.11
+  script:
+    - echo "Проверка кода..."
+    - pip install flake8
+    - flake8 calculator.py --max-line-length=100 || true
+  tags:
+    - docker
