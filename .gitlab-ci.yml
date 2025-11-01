@@ -8,8 +8,6 @@ test:
   script:
     - echo "Запуск тестов..."
     - python -m unittest test_calculator.py -v
-  tags:
-    - docker
 
 lint:
   stage: lint
@@ -18,5 +16,3 @@ lint:
     - echo "Проверка кода..."
     - pip install flake8
     - flake8 calculator.py --max-line-length=100 || true
-  tags:
-    - docker
