@@ -1,3 +1,6 @@
+variables:
+  GIT_CLONE_URL: "http://gitlab:8081"
+
 stages:
   - test
   - lint
